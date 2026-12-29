@@ -32,3 +32,29 @@
 #   куля повністю вилетіла за поле -> self.kill()
 #   (поле - від 0 до FIELD_W по x і від 0 до FIELD_H по y;
 #    у rect є left, right, top, bottom - зручно перевіряти кожен край)
+
+
+#Не міг ніяк перевірити чи робоче 
+#до слова
+
+from pygame import *
+from settings import *
+from game_object import GameObject
+
+
+class Bullet(GameObject):
+    def __init__(self, x, y, direction, owner):
+        super().__init__(x, y, 'bullet.png', (BULLET, BULLET))
+        self.rect.center = (x, y)
+        self.direction = direction
+        self.owner = owner
+        self.speed = BULLET_SPEED
+
+    def update(self):
+        dx, dy = DIRS[self.direction]
+        self.rect.x += dx * self.speed
+        self.rect.y += dy * self.speed
+
+        if (self.rect.right < 0 or self.rect.left > FIELD_W
+                or self.rect.bottom < 0 or self.rect.top > FIELD_H):
+            self.kill()
